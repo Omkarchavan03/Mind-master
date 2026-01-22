@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master - Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">QuizMaster</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="quiz.html?category=9">General Knowledge</a></li>
+                <li><a href="quiz.html?category=17">Science</a></li>
+                <li><a href="quiz.html?category=21">Sports</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Quiz Page -->
+    <section id="quiz-page">
+        <h2 id="quiz-title"></h2>
+        <div id="timer">Time Left: 30s</div>
+        <form id="quiz-form">
+            <div id="question-container"></div>
+            <button type="submit">Submit Answers</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 QuizMaster. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        let timerInterval;
+        let timeLeft = 30;
+
+        // Get category from URL query parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const quizCategory = urlParams.get('category'); // Get category from URL (e.g., '9' for General Knowledge)
+
+        if (quizCategory) {
+            startQuiz(quizCategory);
+        } else {
+            alert('No quiz category selected!');
+        }
+
+        // Starts the quiz
+        function startQuiz(category) {
+            const quizPage = document.getElementById('quiz-page');
+            const quizTitle = document.getElementById('quiz-title');
+            const questionContainer = document.getElementById('question-container');
+            const timerDisplay = document.getElementById('timer');
+            const quizForm = document.getElementById('quiz-form');
+
+            // Set the quiz title based on the quiz type (category)
+            quizTitle.innerText = `${category.charAt(0).toUpperCase() + category.slice(1)} Quiz`;
+
+            // Fetch quiz questions from OpenTDB API
+            fetch(`https://opentdb.com/api.php?amount=10&category=${category}&type=multiple`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.response_code === 0) {
+                        renderQuiz(data.results);
+                    } else {
+                        alert('Failed to fetch quiz questions. Please try again later.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching quiz questions:', error);
+                    alert('An error occurred. Please try again later.');
+                });
+
+            // Start the timer
+            startTimer();
+
+            // Handle form submission
+            quizForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                calculateScore();
+            });
+        }
+
+        // Render quiz questions dynamically
+        function renderQuiz(questions) {
+            const questionContainer = document.getElementById('question-container');
+            questionContainer.innerHTML = ''; // Clear any previous questions
+
+            questions.forEach((q, index) => {
+                // Create a div for each question
+                const questionElement = document.createElement('div');
+                questionElement.classList.add('question');
+                
+                // Shuffle the answers
+                const options = [...q.incorrect_answers, q.correct_answer].sort(() => Math.random() - 0.5);
+
+                // Create the question and answer options
+                questionElement.innerHTML = `
+                    <p>${q.question}</p>
+                    ${options.map(option => `
+                        <label>
+                            <input type="radio" name="question${index}" value="${option}">
+                            ${option}
+                        </label>
+                    `).join('')}
+                `;
+                questionContainer.appendChild(questionElement);
+            });
+        }
+
+        // Start the 30 seconds timer
+        function startTimer() {
+            const timerDisplay = document.getElementById('timer');
+            timerInterval = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert('Time’s up! Submitting the quiz.');
+                    calculateScore();
+                } else {
+                    timerDisplay.textContent = `Time Left: ${timeLeft--}s`;
+                }
+            }, 1000);
+        }
+
+        // Calculate score after quiz submission
+        function calculateScore() {
+            let score = 0;
+            const questions = document.querySelectorAll('.question');
+
+            questions.forEach((q, index) => {
+                const selectedOption = q.querySelector(`input[name="question${index}"]:checked`);
+                if (selectedOption && selectedOption.value === q.querySelector('input[name="question' + index + '"]:checked').value) {
+                    score++;
+                }
+            });
+
+            alert(`Your score is ${score}`);
+        }
+    </script>
+</body>
+</html>

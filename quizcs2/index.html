@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMaster - Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">MindMaster</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Leaderboard</a></li>
+                <li><a href="#">Sign Up / Sign In</a></li>
+                <li class="dropdown">
+                    <label for="quiz-category">Category:</label>
+                    <select id="quiz-category">
+                        <option value="9">General Knowledge</option>
+                        <option value="18">Technical</option>
+                        <option value="23">History</option>
+                        <option value="17">Science</option>
+                        <option value="21">Sports</option>
+                    </select>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Test Your Knowledge!</h1>
+        <p>Fun quizzes for everyone.</p>
+        <a href="#" class="cta-button" id="start-quiz" onclick="startQuiz()">Start Quiz</a>
+    </section>
+
+    <!-- Instructions Section -->
+    <section class="instructions">
+        <h2>How It Works</h2>
+        <p>Answer as many questions as possible within the time limit. Select the correct answers and move to the next question.</p>
+        <ul>
+            <li><strong>Start Quiz:</strong> Select a category and start testing your knowledge.</li>
+            <li><strong>Time Limit:</strong> You have 30 seconds per question.</li>
+            <li><strong>High Score:</strong> Your best score is tracked to help you improve!</li>
+        </ul>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz-page" style="display:none;">
+        <h2 id="quiz-title"></h2>
+        <div id="timer">Time Left: 30s</div>
+        <div id="progress">Question 1 out of 10</div>
+        <form id="quiz-form">
+            <div id="question-container"></div>
+            <button type="submit" id="submit-btn">Submit Answer</button>
+            <button type="button" id="previous-question" onclick="previousQuestion()" style="display: none;">Previous</button>
+            <button type="button" id="next-question" onclick="nextQuestion()">Next</button>
+        </form>
+    </section>
+
+    <!-- Score Section -->
+    <section id="score-section" style="display:none;">
+        <h2>Your Final Score</h2>
+        <div id="final-score-container">
+            <div id="final-score"></div>
+            <button onclick="restartQuiz()">Restart Quiz</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 MindMaster. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
