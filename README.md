@@ -36,7 +36,7 @@ The goal of MindMaster is to help students practice questions and improve their 
 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/mindmaster.git
+git clone https://github.com/omkarchavan03/Mind-master.git
 ```
 
 2. Open the project folder
